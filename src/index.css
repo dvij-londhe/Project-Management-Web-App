@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 .mybtn{
-    transition: all ease-in .1s;
+    transition: all 0.2s ease;
 }
 
 .mybtn:hover{
