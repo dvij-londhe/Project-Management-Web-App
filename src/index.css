@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+.mybtn{
+    transition: all ease-in .1s;
+}
+
+.mybtn:hover{
+    transform: translateY(-1px)
+}
