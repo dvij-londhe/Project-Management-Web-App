@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import ProjectsSidebar from "./components/ProjectsSidebar.jsx"
 import './App.css'
 import NewProject from './components/NewProject.jsx'
@@ -11,8 +11,9 @@ function App() {
     projects:[]
   })
 
-  function handleAddProject() {
-    console.log(projectsState);
+  console.log(projectsState.projects)
+
+  function handleAddNewProject() {
     setProjectsState(currentState => {
       return {
         ...currentState,
@@ -21,20 +22,42 @@ function App() {
     })
   }
 
+  function handelSaveProject(projectData) {
+    
+    setProjectsState(currentState => {
+      
+      const newProjects = [...currentState.projects];
+      
+      newProjects.push({
+        id : projectData.id,
+        title : projectData.title,
+        description: projectData.description,
+        dueDate: projectData.dueDate
+      })
+
+      return {
+        ...currentState,
+        projects: [...newProjects]
+      }
+    })
+    
+  }
+
+
   let content;
 
   if(projectsState.selectedProjectID === null) {
-    content = <NewProject/>;
-  } else {
-    content = <DefaultPage onAddProject={handleAddProject}></DefaultPage>;
+    content = <NewProject onSaveProject={handelSaveProject} />;
+  } else if(projectsState.selectedProjectID === undefined){
+    content = <DefaultPage onAddNewProject={handleAddNewProject}></DefaultPage>;
   }
 
   return (
     <main className="h-screen my-8 flex gap-8">
-      <ProjectsSidebar onAddProject={handleAddProject}/>
+      <ProjectsSidebar onAddNewProject={handleAddNewProject}/>
       {content}
     </main>
   )
 }
 
-export default App
+export default App;
