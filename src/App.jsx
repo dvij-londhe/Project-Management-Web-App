@@ -43,11 +43,20 @@ function App() {
     
   }
 
+  function handleCalcel() {
+    setProjectsState(currentState => {
+      return {
+        ...currentState,
+        selectedProjectID: undefined
+      }
+    })
+  }
+
 
   let content;
 
   if(projectsState.selectedProjectID === null) {
-    content = <NewProject onSaveProject={handelSaveProject} />;
+    content = <NewProject onCancel={handleCalcel} onSaveProject={handelSaveProject} />;
   } else if(projectsState.selectedProjectID === undefined){
     content = <DefaultPage onAddNewProject={handleAddNewProject}></DefaultPage>;
   }
