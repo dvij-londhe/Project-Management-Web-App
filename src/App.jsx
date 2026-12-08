@@ -61,8 +61,21 @@ function App() {
     })
   }
 
+  function handleDeleteProject(projectId) {
+  setProjectsState(currentState => {
+    return {
+      selectedProjectID: undefined,
+      projects: currentState.projects.filter(
+        project => project.id !== projectId
+      )
+    };
+  });
+}
 
-  let content = <SelectedProject projects={projectsState.projects} projectId={projectsState.selectedProjectID}></SelectedProject>;
+
+
+
+  let content = <SelectedProject onDelete={handleDeleteProject} projects={projectsState.projects} projectId={projectsState.selectedProjectID}></SelectedProject>;
 
   if(projectsState.selectedProjectID === null) {
     content = <NewProject onCancel={handleCancel} onSaveProject={handelSaveProject} />;

@@ -1,6 +1,6 @@
 import Button from "./Button.jsx"
 
-export default function SelectedProject({projectId, projects}) {
+export default function SelectedProject({projectId, projects, onDelete}) {
 
     let selectedProject;
     for(const project of projects) {
@@ -21,7 +21,7 @@ export default function SelectedProject({projectId, projects}) {
             <header className="pb-4 mb-4 border-b-2 border-stone-300 " >
                 <div className="flex items-center justify-between">
                     <h1 className="text-3xl font-bold text-stone-600 mb-2">{selectedProject.title}</h1>
-                    <button className="text-stone-600 hover:text-stone-950 cursor-pointer mybtn"> Delete</button>
+                    <button onClick={() => onDelete(projectId)} className="text-stone-600 hover:text-stone-950 cursor-pointer mybtn"> Delete</button>
                 </div>
                 <p className="mb-4 text-stone-400 ">{formattedDate}</p>
                 <p className="text-stone-600 whitespace-pre-wrap">{selectedProject.description}</p>
