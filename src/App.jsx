@@ -3,6 +3,7 @@ import ProjectsSidebar from "./components/ProjectsSidebar.jsx"
 import './App.css'
 import NewProject from './components/NewProject.jsx'
 import DefaultPage from './components/DefaultPage.jsx'
+import SelectedProject from './components/SelectedProject.jsx'
 
 function App() {
 
@@ -11,7 +12,6 @@ function App() {
     projects:[]
   })
 
-  console.log(projectsState.projects)
 
   function handleAddNewProject() {
     setProjectsState(currentState => {
@@ -36,14 +36,14 @@ function App() {
       })
 
       return {
-        ...currentState,
+        selectedProjectID: undefined,
         projects: [...newProjects]
       }
     })
     
   }
 
-  function handleCalcel() {
+  function handleCancel() {
     setProjectsState(currentState => {
       return {
         ...currentState,
@@ -52,11 +52,20 @@ function App() {
     })
   }
 
+  function handleViewProject(projectId) {
+    setProjectsState(currentState => {
+      return {
+        ...currentState,
+        selectedProjectID: projectId
+      }
+    })
+  }
 
-  let content;
+
+  let content = <SelectedProject projects={projectsState.projects} projectId={projectsState.selectedProjectID}></SelectedProject>;
 
   if(projectsState.selectedProjectID === null) {
-    content = <NewProject onCancel={handleCalcel} onSaveProject={handelSaveProject} />;
+    content = <NewProject onCancel={handleCancel} onSaveProject={handelSaveProject} />;
   } else if(projectsState.selectedProjectID === undefined){
     content = <DefaultPage onAddNewProject={handleAddNewProject}></DefaultPage>;
   }
@@ -66,6 +75,8 @@ function App() {
       <ProjectsSidebar 
         onAddNewProject={handleAddNewProject}
         projects={projectsState.projects}
+        onViewProject={handleViewProject}
+        selectedProjectId={projectsState.selectedProjectID}
       />
       {content}
     </main>
