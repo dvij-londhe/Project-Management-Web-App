@@ -9,9 +9,11 @@ function App() {
 
   const [projectsState, setProjectsState] = useState({
     selectedProjectID: undefined,
-    projects:[]
+    projects:[],
+    tasks: [],
   })
 
+  console.log(projectsState.tasks);
 
   function handleAddNewProject() {
     setProjectsState(currentState => {
@@ -36,6 +38,7 @@ function App() {
       })
 
       return {
+        ...currentState,
         selectedProjectID: undefined,
         projects: [...newProjects]
       }
@@ -62,20 +65,50 @@ function App() {
   }
 
   function handleDeleteProject(projectId) {
-  setProjectsState(currentState => {
-    return {
-      selectedProjectID: undefined,
-      projects: currentState.projects.filter(
-        project => project.id !== projectId
-      )
-    };
-  });
-}
+    setProjectsState(currentState => {
+      return {
+        selectedProjectID: undefined,
+        projects: currentState.projects.filter(
+          project => project.id !== projectId
+        )
+      };
+    });
+  }
+
+  function handleAddTask(text) {
+    setProjectsState(currentState => {
+
+      const newTask = {
+        projectId: currentState.selectedProjectID,
+        taskId: Math.random(),
+        text: text
+      }
+
+      return {
+        ...currentState,
+        tasks: [...currentState.tasks, newTask]
+      }
+    })
+  }
+
+  function handleDeleteTask(taskId) {
+    setProjectsState(currentState => {
+      return {
+        ...currentState,
+        tasks: currentState.tasks.filter(task => taskId !== task.taskId)
+      }
+    })
+  }
 
 
-
-
-  let content = <SelectedProject onDelete={handleDeleteProject} projects={projectsState.projects} projectId={projectsState.selectedProjectID}></SelectedProject>;
+  let content = <SelectedProject
+                   onDelete={handleDeleteProject} 
+                   projects={projectsState.projects} 
+                   projectId={projectsState.selectedProjectID}
+                   onAddTask={handleAddTask}
+                   onDeleteTask={handleDeleteTask}
+                   tasks={projectsState.tasks}
+                   />;
 
   if(projectsState.selectedProjectID === null) {
     content = <NewProject onCancel={handleCancel} onSaveProject={handelSaveProject} />;
